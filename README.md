@@ -124,8 +124,15 @@ fijas (opencv_zoo, MediaPipe, Minivision) y aborta si algún hash no coincide.
 | MediaPipe Face Landmarker | Apache-2.0 |
 | MiniFASNet y motor ncnn de Minivision | Apache-2.0 (procedencia de los pesos sin documentar por separado; ver `MODEL_LICENSES.md`) |
 | OpenCV, ncnn | Apache-2.0 / BSD-3-Clause |
-| **Linphone SDK** | **GPLv3**: distribuir la app cerrada exige licencia comercial de Belledonne o cambiar de pila SIP |
+| Linphone SDK | GPLv3, compatible con la licencia del proyecto |
 | Geist / Geist Mono | SIL OFL 1.1 |
 
-Detalle y fuentes en [`MODEL_LICENSES.md`](MODEL_LICENSES.md). Este repositorio no incluye todavía una licencia
-propia para el código del proyecto.
+Detalle y fuentes en [`MODEL_LICENSES.md`](MODEL_LICENSES.md). Los pesos de los modelos no se redistribuyen aquí:
+cada uno se descarga de su origen y queda sujeto a su propia licencia.
+
+## Licencia
+
+Software libre y gratuito bajo la [GNU GPL v3](LICENSE): cualquiera puede usarlo, estudiarlo, modificarlo y
+compartirlo, siempre que las versiones que distribuya sigan siendo libres bajo la misma licencia. Se ofrece tal cual,
+sin garantía; quien lo instale es responsable de cumplir la normativa de protección de datos biométricos de su país
+y de obtener el consentimiento de las personas registradas.
