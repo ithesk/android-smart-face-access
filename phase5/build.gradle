@@ -1,0 +1,18 @@
+plugins { id 'com.android.application' version '8.7.3' }
+android { namespace 'lab.gate'; compileSdk 35; buildToolsVersion '35.0.0'
+ defaultConfig { minSdk 26; targetSdk 35; versionCode 21; versionName '9.5'; testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'; ndk { abiFilters 'arm64-v8a' } }
+ buildFeatures { buildConfig true }
+ // lab: observation mode, layer switches and diagnostic logs. terminal: attendance and access only.
+ flavorDimensions 'kind'
+ productFlavors {
+  lab { dimension 'kind'; applicationId 'lab.gate'; buildConfigField 'boolean','LAB','true'; manifestPlaceholders=[appLabel:'Terminal facial · Laboratorio'] }
+  terminal { dimension 'kind'; applicationId 'lab.terminal'; buildConfigField 'boolean','LAB','false'; manifestPlaceholders=[appLabel:'Terminal facial (piloto)'] }
+ }
+ androidResources { noCompress 'task', 'bin', 'param', 'onnx' }
+ packaging { jniLibs { useLegacyPackaging true; pickFirsts += '**/libc++_shared.so' } } // OpenCV, ncnn and Linphone each ship the C++ runtime
+}
+dependencies { for (mod in ['camera-camera2','camera-lifecycle','camera-view']) implementation "androidx.camera:${mod}:1.4.2"; implementation 'androidx.activity:activity:1.9.3'; implementation 'org.opencv:opencv:4.10.0'; implementation 'com.google.mediapipe:tasks-vision:0.10.14'
+ implementation 'androidx.media:media:1.7.0' // Linphone's Android audio helper (audio focus and routing) needs it at run time and does not declare it
+ implementation 'org.linphone:linphone-sdk-android:5.4.128' // SIP/audio/video for the intercom. GPLv3: see MODEL_LICENSES.md before any closed-source distribution
+ implementation 'androidx.room:room-runtime:2.6.1'; annotationProcessor 'androidx.room:room-compiler:2.6.1'
+ androidTestImplementation 'androidx.test:runner:1.6.2'; androidTestImplementation 'androidx.test.ext:junit:1.2.1'; androidTestImplementation 'junit:junit:4.13.2'; androidTestImplementation 'androidx.test:core:1.6.1' }

@@ -1,0 +1,1 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="lab.pad.test"><uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34"/><application android:label="PAD synthetic tests"/><instrumentation android:name=".Smoke" android:targetPackage="lab.pad"/></manifest>

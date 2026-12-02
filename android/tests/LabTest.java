@@ -1,0 +1,6 @@
+package lab.pad;
+public class LabTest {
+ static void check(boolean x){if(!x)throw new AssertionError();}
+ public static void main(String[] args){
+  Lab l=new Lab();check(l.state.equals("Esperando rostro"));l.frame(0,100,Double.NaN,8);check(l.state.equals("Esperando rostro"));l.frame(2,100,1,8);check(l.state.equals("Múltiples rostros"));l.frame(1,24,1,8);check(l.state.equals("Calidad insuficiente"));l.frame(1,100,Double.NaN,8);check(l.state.equals("Inconcluso"));l.frame(1,100,.95,8);check(l.state.equals("Analizando"));l.frame(1,100,.95,8);l.frame(1,100,.95,8);check(l.state.equals("Real probable"));l.frame(0,100,1,8);check(l.score()==null);for(int i=0;i<3;i++)l.frame(1,100,.2,8);check(l.state.equals("Falso probable"));String row=l.row("abc",1000,"genuino","normal",2000,31.5,32.0);check(row.split(",",-1).length==Lab.HEADER.split(",").length);check(row.contains("Falso probable"));check(row.contains("0.2000"));check(row.endsWith(",true,1,0.9500")); Lab fresh=new Lab();fresh.frame(1,100,1,4);fresh.frame(1,100,1,4);check(fresh.row("id",0,"pantalla","normal",1,30,30).endsWith(",false,0,"));fresh.frame(0,100,0,5);for(int i=0;i<4;i++)fresh.frame(1,100,.2,5);check(fresh.row("id",0,"pantalla","normal",1,30,30).endsWith(",false,0,0.2000"));System.out.println("PASS: gating, continuity, scores and CSV");}
+}

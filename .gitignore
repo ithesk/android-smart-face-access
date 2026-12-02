@@ -1,0 +1,40 @@
+# build output and local toolchains
+phase*/.local
+phase*/.localtests/
+phase*/build/
+phase*/.gradle/
+phase*/.build.log
+android/.toolchain/
+android/build/
+android/dist/
+android/.signing/
+local.properties
+*.apk
+*.aab
+*.keystore
+*.jks
+*.p12
+
+# third-party weights and native libraries: downloaded and verified by scripts/fetch-models.sh
+.models-cache/
+phase*/src/main/assets/*.onnx
+phase*/src/main/assets/*.task
+phase5/src/main/assets/detection/
+phase5/src/main/assets/live/
+android/vendor/assets/
+android/vendor/jniLibs/
+
+# data from a real terminal: never commit
+*.enc
+*.db
+*.db-wal
+*.db-shm
+events*.csv
+challenges.csv
+attempts*.csv
+intercom.log
+charge.conf
+charge.status
+
+.DS_Store
+!examples/exports/*.csv

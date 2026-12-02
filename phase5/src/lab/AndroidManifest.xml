@@ -1,0 +1,1 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"><application><!-- Lab build only: renders the terminal screen with made-up states so its look can be reviewed. No camera, no data, not exported. --><activity android:name="lab.gate.Shots" android:exported="false" android:screenOrientation="portrait"/></application></manifest>

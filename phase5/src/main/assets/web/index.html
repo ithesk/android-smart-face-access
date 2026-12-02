@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<title>Terminal facial · Administración</title><link rel="stylesheet" href="/app.css"></head>
+<body>
+<div id="login" class="auth" hidden><form id="loginForm" autocomplete="off">
+ <div class="brand"><i id="logo1"></i>Terminal facial</div>
+ <h1>Administración</h1><p>Entra con la contraseña de administrador creada en el terminal.</p>
+ <label for="password">Contraseña</label><input type="password" id="password" autocomplete="current-password" required>
+ <button class="btn primary">Entrar</button>
+ <p id="loginMsg" role="alert"></p>
+ <p class="note muted">Conexión cifrada con el certificado propio del terminal. Su huella se muestra en el terminal: ⚙ → Administración web.</p>
+</form></div>
+<div id="app" class="shell" hidden>
+ <aside class="side"><div class="brand"><i id="logo2"></i><div>Terminal facial<small id="ver"></small></div></div><nav id="nav"></nav><div class="grow"></div><button class="nav" id="logout"></button></aside>
+ <div class="main"><div class="top"><h1 id="title"></h1><div class="pills" id="pills"></div></div><div class="page" id="view"></div></div>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script src="/app.js"></script>
+</body></html>
